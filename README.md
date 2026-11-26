@@ -8,6 +8,7 @@
 - `rich2-analysis.md` — 大宇《大富翁 2》(1992–93) **早期形态**：Mode 13h + 2:1 朴素压缩 + 散装 VOC/YJA
 - `pal-analysis.md` — 大宇《仙剑奇侠传》(1995) 架构 / 渲染 / 音频
 - `rich3-analysis.md` — 大宇《大富翁 3》(1996) 图形 + 音频；与 PAL 同公司但**不同技术路线**
+- `rich3-remaster-plan.md` — 对话结论汇总：16 色原因 / PAL 与 RICH3 是否同组 / 256 色改造可行性与阶段计划
 - `xms-and-multiplex.md` — DOS 内存与 MULTIPLEX 契约（解释 PAL / RICH2 / RICH3 的 XMS 层）
 - `pitfalls.md` — **纠错记录**：分析过程中被推翻的错误结论，避免重犯
 
