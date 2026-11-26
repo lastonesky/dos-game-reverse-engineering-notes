@@ -2,6 +2,7 @@
 
 目录：`/home/ted/Games/rich3`
 同 SoftStar（大宇）出品，与 `PAL`（仙剑奇侠传）对照分析。
+外部资料摘要与校验：`rich3-resource-analysis-tricks1.md`（tricks1 博客四篇，含出处）。
 
 ## 结论先行
 
@@ -77,7 +78,7 @@ B8 10 43 CD 2F                ; INT 2Fh AX=4310 取入口
 
 ### MKF 归档（与 PAL 相同容器，不同内容格式）
 
-所有 `*.MKF` 文件头都是 32-bit 小端偏移索引表：表长 = 第一个 dword，随后是各条目偏移。
+所有 `*.MKF` 文件头都是 32-bit 小端偏移索引表：**第一个 dword = 第一个小文件起始偏移（= 索引表字节数）**；索引 dword 数 = 首 dword / 4，**最后一项是文件总长度哨兵**，不对应真实文件，故实际文件数 = 首 dword / 4 − 1。允许 0 长度文件和重复偏移（资源复用/废弃占位）。来源：tricks1 part 3，本地已核对 PPCC/MUSIC/VOC/EVENTVOC/NEWSVOC。
 
 | 文件 | 大小 | 首个偏移 | 内容线索 |
 |---|---|---|---|
@@ -112,7 +113,7 @@ B8 10 43 CD 2F                ; INT 2Fh AX=4310 取入口
 | `MUSIC.MKF` | 139 KB | 音乐序列 |
 | `EVENTVOC.MKF` | 2.7 MB | 事件语音 |
 | `NEWSVOC.MKF` | 1.0 MB | 新闻播报语音 |
-| `16.PAT` | 48 B | 音色/模式数据（PAT = patch，与 RICH2 的 `256.PAT` 同源） |
+| `16.PAT` | 48 B | **16 色调色板**（16×3 B RGB，每通道 6 bit 0..3F；来源 tricks1 part 2，本地 hexdump 已验证）。RICH2 的 `256.PAT` 775 B = 7 B 头 + 256×3 B，同族 |
 | `SETUP.DAT` | 8 B | `00 00 01 00 07 00 20 02` → `0x220` = Sound Blaster 端口，`0x07` = IRQ |
 
 音频资源与图形资源同用 MKF 容器（32-bit 偏移索引表）——这是比 RICH2 散装 `.VOC`/`.YJA` 的明显进步。

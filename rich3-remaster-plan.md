@@ -153,7 +153,7 @@ AI 重绘建议（保结构，不自由发挥）：
 | `MOUSE.MKF` 指针按平面合成 | 8bpp 指针合成 |
 | `WOR16/24.FON` 1bpp 字形 | 8bpp 字形 |
 
-DOS 原生目标还要处理 VBE mode `0x101` 设置、bank 切换 / LFB、双缓冲 1 MB 显存。**若目标改为现代平台（类似 `port3` 对 FD2 的做法），用 SDL 纹理当帧缓冲，VESA 麻烦全部消失**。
+DOS 原生目标还要处理 VBE mode `0x101` 设置、bank 切换 / LFB、双缓冲 1 MB 显存。**若目标改为现代平台（`port3` 对 FD2 的做法），用 sokol_gfx 的 320×200 RGBA8 纹理当帧缓冲，VESA 麻烦全部消失**（见 `/run/media/ted/A0B14905A53A97D5/FD2/port3/host/README.md`：渲染后端是 `render_sokol.c`，输入 320×200 BGRA）。
 
 真正的难点是**保持 `SS.EXE` 对脱壳后真游戏程序的 ABI**：far call 入口、参数顺序、裁剪矩形/目标段/当前页等状态变量。目前只认得 `18ef`、`17e2`、`b6f1` 等少数函数，完整 call graph 与调用约定尚未做。
 

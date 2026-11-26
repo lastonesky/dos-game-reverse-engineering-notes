@@ -38,6 +38,13 @@
 - **证据推翻**：用户直接指出时间线错误——游戏 1994–1995 年发行，DOSBox 是 2000 年后的产物，当时原生 DOS 环境根本没有 DOSBox。且 web 搜索确认 `AX=4300` 是 XMS（HIMEM.SYS），由 `CONFIG.SYS` 加载。
 - **正确结论**：XMS 驱动由 DOS 的 `CONFIG.SYS` 在系统启动时加载，不在游戏目录里。DOSBox 只是模拟了 HIMEM.SYS 的行为。
 
+## 6. `.PAT` 被误判为音色数据（patch）
+
+- **错误**：`rich3-analysis.md` 把 48 B 的 `16.PAT` 写成“音色/模式数据（PAT = patch）”，理由是 RICH2 有 `256.PAT`。
+- **证据推翻**：tricks1 博客 part 2（https://tricks.one/post/rich3-resource-analysis-part-2/）指出 `16.PAT` 是 16 色 × 3 B 的 RGB 调色板，每通道 6 bit（0..0x3F）；本地 hexdump 确认文件恰 48 B、首色 `00 00 00`、字节值不超过 `0x3F`。RICH2 的 `256.PAT` 为 775 B = 7 B 头 + 256×3 B，同属调色板族。
+- **正确结论**：`16.PAT` 是 16 色 6-bit VGA 调色板，不是 AdLib patch；具体作用在哪张图上仍待查。
+- **教训**：文件大小能直接验算结构时（48 = 16×3、775 = 7+256×3），优先用算术而非文件名缩写猜用途。
+
 ## 通用教训
 
 1. **中断号必须查表**：`INT 2Fh AX=4300` 是 XMS 不是 BGI。Ralf Brown 中断列表是权威，猜不得。
